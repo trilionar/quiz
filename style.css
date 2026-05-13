@@ -1,0 +1,2496 @@
+:root {
+    --red: #b00020;
+    --red-light: #e31b2f;
+    --dark: #202033;
+    --blue: #26355d;
+    --gold: #ffd166;
+    --green: #2dbd6e;
+    --skin: #ffd2bb;
+    --board: #10382d;
+    --board2: #09241d;
+    --wood: #b86b3c;
+    --white: #ffffff;
+    --shadow: 0 22px 58px rgba(69, 8, 18, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 25 L21 9 L25 13 L9 29 L4 30 Z' fill='%23b00020' stroke='%23202033' stroke-width='1.5'/%3E%3Cpath d='M20 8 L23 5 L27 9 L24 12 Z' fill='%23ffd166' stroke='%23202033' stroke-width='1.2'/%3E%3C/svg%3E") 4 28, auto;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 18% 16%, rgba(255, 209, 102, 0.65), transparent 26%),
+        radial-gradient(circle at 84% 12%, rgba(227, 27, 47, 0.38), transparent 27%),
+        radial-gradient(circle at 50% 90%, rgba(45, 189, 110, 0.22), transparent 35%),
+        linear-gradient(180deg, #fff8ef 0%, #ffe2e8 45%, #fff 100%);
+}
+
+.auditorium {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: lightPulse 5s infinite ease-in-out alternate;
+}
+
+.glow-1 {
+    top: -80px;
+    left: 8%;
+    width: 390px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 241, 166, 0.72), transparent 70%);
+}
+
+.glow-2 {
+    top: -70px;
+    right: 6%;
+    width: 360px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 177, 188, 0.55), transparent 70%);
+    animation-delay: 1s;
+}
+
+.glow-3 {
+    left: 35%;
+    bottom: 60px;
+    width: 460px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(45, 189, 110, 0.20), transparent 70%);
+    animation-delay: 1.4s;
+}
+
+@keyframes lightPulse {
+    from { opacity: 0.45; transform: scale(0.96); }
+    to { opacity: 0.92; transform: scale(1.08); }
+}
+
+.back-window {
+    position: absolute;
+    right: 7%;
+    top: 70px;
+    width: 240px;
+    height: 170px;
+    border-radius: 24px;
+    border: 12px solid rgba(255,255,255,0.78);
+    background:
+        linear-gradient(90deg, rgba(176,0,32,0.25) 3px, transparent 3px) center/50% 100%,
+        linear-gradient(rgba(176,0,32,0.25) 3px, transparent 3px) center/100% 50%,
+        linear-gradient(135deg, #ffffff, #bde7ff);
+    opacity: 0.38;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    transform: rotate(3deg);
+}
+
+.wall-board-shadow {
+    position: absolute;
+    left: 6%;
+    top: 58px;
+    width: 430px;
+    height: 170px;
+    border-radius: 22px;
+    border: 12px solid #8a542e;
+    background: linear-gradient(135deg, var(--board), var(--board2));
+    opacity: 0.19;
+    transform: rotate(-4deg);
+}
+
+.wall-clock {
+    position: absolute;
+    right: 30%;
+    top: 52px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.78);
+    color: var(--red);
+    font-weight: 900;
+    border: 5px solid rgba(176,0,32,0.12);
+    opacity: 0.65;
+}
+
+.poster {
+    position: absolute;
+    top: 260px;
+    width: 95px;
+    height: 120px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.76);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.10);
+    display: grid;
+    place-items: center;
+    color: var(--red);
+    font-weight: 900;
+    text-align: center;
+    opacity: 0.76;
+}
+
+.poster-1 {
+    left: 4%;
+    transform: rotate(-8deg);
+}
+
+.poster-2 {
+    right: 4%;
+    transform: rotate(7deg);
+}
+
+.poster-3 {
+    left: 48%;
+    top: 105px;
+    height: 82px;
+    transform: rotate(5deg);
+    color: var(--blue);
+}
+
+.floor {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -160px;
+    height: 330px;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px),
+        linear-gradient(180deg, #d38a57, #995027);
+    background-size: 70px 100%, auto;
+    box-shadow: 0 -24px 60px rgba(77, 26, 9, 0.24);
+    transform: rotate(-1deg);
+}
+
+.front-desk {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -35px;
+    height: 150px;
+    border-radius: 38px 38px 0 0;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px),
+        linear-gradient(180deg, #c77b46, #8e461f);
+    background-size: 54px 100%, auto;
+    box-shadow: 0 -18px 40px rgba(0,0,0,0.18);
+    opacity: 0.9;
+}
+
+.desk-item {
+    position: absolute;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.18);
+    opacity: 0.9;
+}
+
+.notebook-bg {
+    left: 11%;
+    bottom: 45px;
+    width: 190px;
+    height: 120px;
+    border-radius: 18px;
+    background:
+        linear-gradient(90deg, rgba(176,0,32,0.20) 2px, transparent 2px),
+        repeating-linear-gradient(180deg, #fff 0 18px, #eaf1ff 19px 20px);
+    transform: rotate(7deg);
+}
+
+.book-bg {
+    right: 13%;
+    bottom: 55px;
+    width: 170px;
+    height: 105px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--red), #740018);
+    transform: rotate(-8deg);
+}
+
+.book-bg::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 22px;
+    width: 88px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.78);
+    box-shadow: 0 24px 0 rgba(255,255,255,0.55), 0 48px 0 rgba(255,255,255,0.34);
+}
+
+.pen-bg {
+    right: 30%;
+    bottom: 82px;
+    width: 190px;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2b2b2b 0 13px, #ffd166 13px 150px, #ff7d66 150px 190px);
+    transform: rotate(22deg);
+}
+
+.paper-star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 26px;
+    text-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    animation: starFloat 4s infinite ease-in-out alternate;
+}
+
+.star-1 { left: 18%; top: 28%; }
+.star-2 { right: 18%; top: 30%; color: var(--red-light); animation-delay: 0.5s; }
+.star-3 { left: 54%; top: 28%; color: var(--green); animation-delay: 1s; }
+.star-4 { right: 41%; top: 12%; color: var(--blue); animation-delay: 1.4s; }
+
+@keyframes starFloat {
+    from { transform: translateY(0) rotate(-8deg) scale(0.8); opacity: 0.45; }
+    to { transform: translateY(22px) rotate(8deg) scale(1.15); opacity: 0.9; }
+}
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 22% 18%, rgba(255, 209, 102, 0.45), transparent 28%),
+        radial-gradient(circle at 82% 14%, rgba(227, 27, 47, 0.42), transparent 30%),
+        rgba(255, 246, 246, 0.96);
+    backdrop-filter: blur(10px);
+    transition: 0.6s;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+}
+
+.intro-card {
+    width: min(900px, 96%);
+    min-height: 460px;
+    border-radius: 36px;
+    padding: 38px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    align-items: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.97), rgba(255,237,240,0.96));
+    border: 1px solid rgba(176,0,32,0.16);
+    box-shadow: 0 30px 90px rgba(90,13,25,0.26);
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-card::after {
+    content: "80";
+    position: absolute;
+    right: -20px;
+    bottom: -48px;
+    font-size: 190px;
+    font-weight: 900;
+    color: rgba(176,0,32,0.07);
+}
+
+.intro-text {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: appearText 0.7s ease forwards;
+    animation-delay: 0.85s;
+}
+
+@keyframes appearText {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-text h1 {
+    margin: 0 0 12px;
+    color: var(--red);
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1;
+}
+
+.intro-text p {
+    color: #555565;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, 94%);
+    margin: 0 auto;
+    padding: 28px 0 48px;
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(5px);
+    transition: 0.85s ease;
+}
+
+.page.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.logo {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: white;
+    font-weight: 900;
+    font-size: 23px;
+    box-shadow: var(--shadow);
+}
+
+.top h1 {
+    margin: 0;
+    color: var(--red);
+    font-size: 25px;
+}
+
+.top p {
+    margin: 5px 0 0;
+    color: #666676;
+}
+
+.year-badge {
+    margin-left: auto;
+    padding: 13px 18px;
+    border-radius: 999px;
+    color: var(--red);
+    background: rgba(255,255,255,0.86);
+    border: 1px solid rgba(176,0,32,0.13);
+    font-weight: 900;
+    box-shadow: 0 10px 28px rgba(176,0,32,0.10);
+}
+
+.card {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid rgba(176,0,32,0.13);
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.start-panel {
+    padding: 30px;
+}
+
+.start-classroom {
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    gap: 20px;
+    align-items: center;
+}
+
+.main-board,
+.lesson-board {
+    min-height: 285px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), transparent 26%),
+        linear-gradient(135deg, var(--board), var(--board2));
+    border: 12px solid #8a542e;
+    box-shadow: inset 0 0 25px rgba(255,255,255,0.05), 0 20px 38px rgba(0,0,0,0.14);
+    color: white;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-board::after,
+.lesson-board::after {
+    content: "";
+    position: absolute;
+    right: 26px;
+    bottom: 24px;
+    width: 95px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.80);
+    box-shadow: 0 14px 0 rgba(255,255,255,0.35);
+}
+
+.board-small-title {
+    color: var(--gold);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.board-line {
+    color: rgba(255,255,255,0.92);
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.45;
+    font-weight: 700;
+    white-space: pre-line;
+    text-shadow: 0 0 8px rgba(255,255,255,0.10);
+}
+
+.chalk-dust {
+    position: absolute;
+    left: 26px;
+    bottom: 24px;
+    width: 70px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.28);
+    filter: blur(1px);
+}
+
+.start-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 22px;
+    margin-top: 24px;
+    align-items: center;
+}
+
+.student-zone,
+.start-form {
+    border-radius: 26px;
+    padding: 22px;
+    background: linear-gradient(135deg, #fff7d8, #ffffff);
+    border: 1px solid #ffe49b;
+}
+
+.student-zone {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.fact-box b {
+    display: block;
+    color: var(--red);
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.fact-box span {
+    color: #555565;
+    line-height: 1.55;
+}
+
+.start-form {
+    background: linear-gradient(135deg, #ffffff, #fff4f6);
+    border-color: #ffd1d8;
+}
+
+.start-form h2 {
+    margin: 0 0 10px;
+    font-size: clamp(30px, 4vw, 48px);
+    color: var(--red);
+    line-height: 1;
+}
+
+.start-form p {
+    color: #555565;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.name-line {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+input {
+    min-width: 230px;
+    flex: 1;
+    border: 2px solid #ffd1d8;
+    border-radius: 18px;
+    padding: 15px 16px;
+    font-size: 16px;
+    outline: none;
+    cursor: text;
+}
+
+input:focus {
+    border-color: var(--red-light);
+    box-shadow: 0 0 0 5px rgba(227, 27, 47, 0.11);
+}
+
+.btn {
+    border: none;
+    border-radius: 18px;
+    padding: 15px 22px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: inherit;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: white;
+    box-shadow: 0 12px 25px rgba(176,0,32,0.25);
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(176,0,32,0.34);
+}
+
+.btn-light {
+    background: white;
+    color: var(--red);
+    border: 2px solid #ffd1d8;
+    box-shadow: none;
+}
+
+.game,
+.result {
+    display: none;
+    padding: 28px;
+}
+
+.game-top {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.pill {
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: #fff4f4;
+    border: 1px solid #ffd1d8;
+    color: var(--red);
+    font-weight: 900;
+}
+
+.game-top .btn {
+    margin-left: auto;
+}
+
+.progress {
+    height: 14px;
+    border-radius: 999px;
+    background: #ffe2e6;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress div {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transition: 0.35s;
+}
+
+.lesson-scene {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.professor-area {
+    min-height: 330px;
+    border-radius: 28px;
+    padding: 18px;
+    background: linear-gradient(135deg, #ffe2e7, #fff);
+    border: 1px solid #ffd1d8;
+    box-shadow: 0 12px 28px rgba(176,0,32,0.11);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.prof-label {
+    color: var(--red);
+    font-weight: 900;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.question-count {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    color: var(--gold);
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.topic-title {
+    font-size: clamp(23px, 3vw, 34px);
+    color: #ffffff;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.18;
+    min-height: 38px;
+}
+
+.story-board {
+    color: rgba(255,255,255,0.76);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    min-height: 48px;
+}
+
+.question-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(255, 209, 102, 0.16);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.question-board-text {
+    color: rgba(255,255,255,0.95);
+    font-size: clamp(20px, 2.4vw, 30px);
+    line-height: 1.32;
+    font-weight: 650;
+    min-height: 86px;
+    text-shadow: 0 0 8px rgba(255,255,255,0.08);
+}
+
+.student-desk {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.desk-student {
+    min-height: 255px;
+    border-radius: 28px;
+    padding: 16px;
+    background: linear-gradient(135deg, #fff7d8, #ffffff);
+    border: 1px solid #ffe49b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-label {
+    color: var(--red);
+    font-weight: 900;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.notebook {
+    min-height: 255px;
+    border-radius: 28px;
+    padding: 22px;
+    background:
+        linear-gradient(90deg, rgba(176,0,32,0.20) 2px, transparent 2px 34px),
+        repeating-linear-gradient(180deg, #fff 0 30px, #eaf1ff 31px 32px);
+    border: 1px solid #dce6ff;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+    position: relative;
+}
+
+.notebook-title {
+    color: var(--red);
+    font-weight: 900;
+    margin: 0 0 16px 36px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-left: 34px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: 0.35s ease;
+}
+
+.answers.hidden {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+}
+
+.answer {
+    min-height: 74px;
+    border: 2px solid #ffd8dd;
+    border-radius: 18px;
+    padding: 16px 16px 16px 42px;
+    text-align: left;
+    background: rgba(255,255,255,0.93);
+    cursor: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    transition: 0.18s;
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px) rotate(-0.5deg);
+}
+
+.answer.show {
+    animation: answerWrite 0.45s ease forwards;
+}
+
+@keyframes answerWrite {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.answer::before {
+    content: "○";
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    color: var(--red);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.answer:hover {
+    transform: translateY(-2px) rotate(-0.5deg);
+    border-color: var(--red-light);
+    box-shadow: 0 12px 25px rgba(176,0,32,0.13);
+}
+
+.answer.correct {
+    background: #e8fff2;
+    border-color: var(--green);
+    color: #126b3c;
+}
+
+.answer.correct::before {
+    content: "✓";
+    color: #126b3c;
+}
+
+.answer.wrong {
+    background: #fff0f0;
+    border-color: #ff7b88;
+    color: #9b1020;
+}
+
+.answer.wrong::before {
+    content: "×";
+    color: #9b1020;
+}
+
+.answer:disabled {
+    cursor: inherit;
+}
+
+.feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 22px;
+    background: #fff6d8;
+    border: 1px solid #ffe49b;
+    color: #4f4f5d;
+    line-height: 1.55;
+}
+
+.game-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#nextBtn {
+    display: none;
+}
+
+.result {
+    text-align: center;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,209,102,0.32), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(227,27,47,0.16), transparent 30%),
+        rgba(255,255,255,0.94);
+}
+
+.final-banner {
+    width: min(760px, 100%);
+    margin: 0 auto 20px;
+    border-radius: 26px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: white;
+    box-shadow: 0 16px 34px rgba(176,0,32,0.22);
+}
+
+.final-banner span {
+    display: block;
+    opacity: 0.82;
+    margin-bottom: 4px;
+}
+
+.final-banner b {
+    font-size: clamp(26px, 4vw, 42px);
+}
+
+.final-scene {
+    width: min(860px, 100%);
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: 190px 1fr 120px;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #fff7d8, #fff);
+    border: 1px solid #ffe49b;
+    position: relative;
+    overflow: hidden;
+}
+
+.final-scene::before {
+    content: "";
+    position: absolute;
+    inset: -80px;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255,209,102,0.30), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(45,189,110,0.18), transparent 22%),
+        radial-gradient(circle at 60% 80%, rgba(227,27,47,0.14), transparent 20%);
+    animation: finalGlow 2s infinite ease-in-out alternate;
+}
+
+@keyframes finalGlow {
+    from { opacity: 0.5; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+.final-professor,
+.final-notebook,
+.final-firework {
+    position: relative;
+    z-index: 1;
+}
+
+.final-notebook {
+    min-height: 230px;
+    border-radius: 26px;
+    padding: 24px;
+    background:
+        linear-gradient(90deg, rgba(176,0,32,0.20) 2px, transparent 2px 34px),
+        repeating-linear-gradient(180deg, #fff 0 30px, #eaf1ff 31px 32px);
+    border: 1px solid #dce6ff;
+    text-align: center;
+    position: relative;
+}
+
+.grade-title {
+    color: var(--red);
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.grade-mark {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--red);
+    border: 9px solid var(--red);
+    font-size: 60px;
+    font-weight: 900;
+    transform: rotate(-7deg) scale(0);
+    animation: gradePop 0.8s ease forwards;
+}
+
+@keyframes gradePop {
+    70% { transform: rotate(-7deg) scale(1.14); }
+    to { transform: rotate(-7deg) scale(1); }
+}
+
+.grade-text {
+    color: #555565;
+    font-weight: 900;
+}
+
+.final-firework {
+    height: 180px;
+    display: grid;
+    place-items: center;
+}
+
+.final-firework span {
+    position: absolute;
+    font-size: 34px;
+    color: var(--gold);
+    animation: firework 1.1s infinite ease-in-out alternate;
+}
+
+.final-firework span:nth-child(2) {
+    color: var(--red-light);
+    animation-delay: 0.3s;
+    transform: translate(-26px, 38px);
+}
+
+.final-firework span:nth-child(3) {
+    color: var(--green);
+    animation-delay: 0.6s;
+    transform: translate(28px, -32px);
+}
+
+@keyframes firework {
+    from { opacity: 0.25; transform: scale(0.6) rotate(0); }
+    to { opacity: 1; transform: scale(1.45) rotate(18deg); }
+}
+
+.medal {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 18px;
+    border-radius: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 60px;
+    background: linear-gradient(135deg, var(--gold), #fff3b0);
+    box-shadow: var(--shadow);
+    animation: medal 1s ease-in-out infinite alternate;
+}
+
+@keyframes medal {
+    from { transform: rotate(-2deg) scale(1); }
+    to { transform: rotate(2deg) scale(1.04); }
+}
+
+.result h2 {
+    margin: 0 0 10px;
+    color: var(--red);
+    font-size: clamp(32px, 5vw, 54px);
+}
+
+.result p {
+    color: #555565;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.final-fact {
+    width: min(760px, 100%);
+    margin: 18px auto;
+    padding: 18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fff7d8, white);
+    border: 1px solid #ffe49b;
+    color: #555565;
+    text-align: left;
+    line-height: 1.55;
+}
+
+.review {
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+}
+
+.review-item {
+    padding: 14px;
+    border-radius: 18px;
+    background: #fff7f8;
+    border: 1px solid #ffd1d8;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    z-index: 30;
+    animation: confettiFall 2.4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.professor-large,
+.professor-medium {
+    position: relative;
+    z-index: 2;
+}
+
+.professor-large {
+    width: 230px;
+    height: 310px;
+    animation: runProfessor 1.05s ease-out both;
+}
+
+@keyframes runProfessor {
+    from {
+        transform: translateX(-360px) rotate(-8deg);
+        opacity: 0;
+    }
+    65% {
+        transform: translateX(20px) rotate(2deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+.professor-medium {
+    width: 160px;
+    height: 220px;
+    flex: 0 0 auto;
+}
+
+.professor-medium .prof-hair {
+    width: 94px;
+    height: 48px;
+    left: 33px;
+    top: 5px;
+}
+
+.professor-medium .prof-head {
+    width: 90px;
+    height: 90px;
+    left: 35px;
+    top: 20px;
+}
+
+.professor-medium .prof-shirt {
+    left: 58px;
+    top: 118px;
+    border-left-width: 23px;
+    border-right-width: 23px;
+    border-top-width: 50px;
+}
+
+.professor-medium .prof-tie {
+    left: 72px;
+    top: 120px;
+    height: 58px;
+}
+
+.professor-medium .prof-jacket {
+    left: 20px;
+    bottom: 0;
+    width: 120px;
+    height: 105px;
+}
+
+.professor-medium .prof-arm {
+    right: -6px;
+    top: 126px;
+    width: 66px;
+}
+
+.professor-medium .prof-chalk {
+    right: -18px;
+    top: 123px;
+}
+
+.professor-medium .prof-eye {
+    top: 41px;
+}
+
+.professor-medium .prof-eye.left {
+    left: 26px;
+}
+
+.professor-medium .prof-eye.right {
+    right: 26px;
+}
+
+.professor-medium .prof-mouth {
+    left: 34px;
+    top: 59px;
+}
+
+.professor-medium .prof-glasses {
+    left: 19px;
+    top: 34px;
+}
+
+.professor-medium .prof-nose {
+    left: 43px;
+    top: 45px;
+}
+
+.professor-large .prof-hair {
+    width: 126px;
+    height: 58px;
+    left: 52px;
+    top: 15px;
+}
+
+.professor-large .prof-head {
+    width: 118px;
+    height: 118px;
+    left: 56px;
+    top: 32px;
+}
+
+.professor-large .prof-shirt {
+    left: 90px;
+    top: 160px;
+    border-left-width: 28px;
+    border-right-width: 28px;
+    border-top-width: 70px;
+}
+
+.professor-large .prof-tie {
+    left: 107px;
+    top: 165px;
+    height: 74px;
+}
+
+.professor-large .prof-jacket {
+    left: 34px;
+    bottom: 0;
+    width: 162px;
+    height: 150px;
+}
+
+.professor-large .prof-arm {
+    right: -4px;
+    top: 174px;
+}
+
+.professor-large .prof-chalk {
+    right: -32px;
+    top: 169px;
+}
+
+.prof-hair {
+    position: absolute;
+    background: linear-gradient(135deg, #686068, #2f2930);
+    border-radius: 65px 65px 18px 18px;
+    z-index: 3;
+}
+
+.prof-head {
+    position: absolute;
+    background: var(--skin);
+    border-radius: 50%;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.13);
+    z-index: 2;
+}
+
+.prof-glasses {
+    position: absolute;
+    left: 24px;
+    top: 43px;
+    width: 70px;
+    height: 20px;
+    border-left: 3px solid #202033;
+    border-right: 3px solid #202033;
+    border-radius: 12px;
+}
+
+.prof-glasses::before,
+.prof-glasses::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 18px;
+    border: 3px solid #202033;
+    border-radius: 50%;
+}
+
+.prof-glasses::before {
+    left: -3px;
+}
+
+.prof-glasses::after {
+    right: -3px;
+}
+
+.prof-eye {
+    position: absolute;
+    top: 53px;
+    width: 7px;
+    height: 7px;
+    background: #261914;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.prof-eye.left {
+    left: 36px;
+}
+
+.prof-eye.right {
+    right: 36px;
+}
+
+.prof-nose {
+    position: absolute;
+    left: 57px;
+    top: 60px;
+    width: 5px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(150, 88, 68, 0.36);
+}
+
+.prof-mouth {
+    position: absolute;
+    left: 44px;
+    top: 78px;
+    width: 31px;
+    height: 14px;
+    border-bottom: 4px solid #7e2838;
+    border-radius: 0 0 32px 32px;
+}
+
+.prof-shirt {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-top: 70px solid white;
+    z-index: 2;
+}
+
+.prof-tie {
+    position: absolute;
+    width: 16px;
+    background: var(--gold);
+    clip-path: polygon(50% 0, 100% 20%, 70% 100%, 30% 100%, 0 20%);
+    z-index: 3;
+}
+
+.prof-jacket {
+    position: absolute;
+    border-radius: 44px 44px 18px 18px;
+    background: linear-gradient(135deg, #26355d, #171b32);
+    z-index: 1;
+}
+
+.prof-jacket::before,
+.prof-jacket::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: 38%;
+    height: 70%;
+    background: rgba(255,255,255,0.08);
+}
+
+.prof-jacket::before {
+    left: 10px;
+    transform: skewY(14deg);
+}
+
+.prof-jacket::after {
+    right: 10px;
+    transform: skewY(-14deg);
+}
+
+.prof-arm {
+    position: absolute;
+    width: 78px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--skin);
+    transform-origin: left center;
+    transform: rotate(-28deg);
+    z-index: 4;
+}
+
+.prof-arm.writing {
+    animation: writeHand 0.55s infinite ease-in-out alternate;
+}
+
+@keyframes writeHand {
+    from { transform: rotate(-18deg) translateY(0); }
+    to { transform: rotate(-38deg) translateY(-4px); }
+}
+
+.prof-chalk {
+    position: absolute;
+    width: 42px;
+    height: 7px;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 0 10px rgba(255,255,255,0.9);
+    transform: rotate(-24deg);
+    z-index: 5;
+}
+
+.student-avatar {
+    width: 94px;
+    height: 104px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.student-avatar.small {
+    width: 86px;
+    height: 96px;
+    flex: 0 0 auto;
+}
+
+.student-avatar.small .student-hair {
+    left: 13px;
+    width: 58px;
+    height: 33px;
+}
+
+.student-avatar.small .student-face {
+    left: 14px;
+    width: 56px;
+    height: 56px;
+}
+
+.student-avatar.small .student-shirt {
+    width: 70px;
+    left: 7px;
+}
+
+.student-avatar.small .student-pen {
+    right: -6px;
+    top: 66px;
+}
+
+.student-hair {
+    position: absolute;
+    left: 16px;
+    top: 4px;
+    width: 62px;
+    height: 35px;
+    border-radius: 30px 30px 12px 12px;
+    background: #161418;
+    z-index: 2;
+}
+
+.student-face {
+    position: absolute;
+    left: 17px;
+    top: 18px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ffd2bb;
+    z-index: 1;
+    box-shadow: 0 7px 15px rgba(0,0,0,0.10);
+}
+
+.student-eye {
+    position: absolute;
+    top: 28px;
+    width: 8px;
+    height: 8px;
+    background: #22130c;
+    border-radius: 50%;
+}
+
+.student-eye.left {
+    left: 17px;
+}
+
+.student-eye.right {
+    right: 17px;
+}
+
+.student-mouth {
+    position: absolute;
+    left: 23px;
+    top: 41px;
+    width: 16px;
+    height: 7px;
+    border-bottom: 3px solid #7e2838;
+    border-radius: 0 0 20px 20px;
+}
+
+.student-shirt {
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    width: 74px;
+    height: 48px;
+    border-radius: 20px 20px 10px 10px;
+    background: linear-gradient(135deg, var(--red-light), var(--red));
+}
+
+.student-pen {
+    position: absolute;
+    right: -8px;
+    top: 72px;
+    width: 50px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #202033 0 10px, var(--gold) 10px 36px, var(--red) 36px 50px);
+    transform: rotate(22deg);
+    z-index: 4;
+}
+
+.student-avatar.writing .student-pen {
+    animation: studentWrite 0.48s infinite ease-in-out alternate;
+}
+
+@keyframes studentWrite {
+    from { transform: rotate(16deg) translateY(0); }
+    to { transform: rotate(28deg) translateY(5px); }
+}
+
+@media (max-width: 940px) {
+    .intro-card,
+    .start-classroom,
+    .start-bottom,
+    .lesson-scene,
+    .student-desk,
+    .final-scene {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-card {
+        text-align: center;
+    }
+
+    .professor-large,
+    .professor-medium {
+        margin: 0 auto;
+    }
+
+    .game-top .btn {
+        margin-left: 0;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .year-badge {
+        margin-left: 0;
+    }
+
+    .professor-area,
+    .desk-student {
+        min-height: 240px;
+    }
+}
+
+
+/* ===== Версия v5. Исправления по персонажам и финалу ===== */
+
+.lesson-professor,
+.final-professor,
+.start-professor,
+.intro-professor,
+#studentAvatar,
+.student-zone .student-avatar {
+    overflow: visible;
+}
+
+.professor-area,
+.desk-student {
+    overflow: hidden;
+}
+
+.professor-area {
+    justify-content: center;
+}
+
+.professor-medium,
+.student-avatar.small {
+    margin: 0 auto;
+}
+
+.prof-glasses {
+    left: 50%;
+    top: 40px;
+    width: 58px;
+    height: 18px;
+    transform: translateX(-50%);
+    border: none;
+    border-radius: 0;
+}
+
+.prof-glasses::before,
+.prof-glasses::after {
+    width: 22px;
+    height: 19px;
+    border: 3px solid #1f2744;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+}
+
+.prof-glasses::before {
+    left: 0;
+}
+
+.prof-glasses::after {
+    right: 0;
+}
+
+.prof-glasses {
+    position: absolute;
+}
+
+.prof-glasses::marker {
+    content: "";
+}
+
+.prof-glasses::selection {
+    background: transparent;
+}
+
+.prof-glasses::before,
+.prof-glasses::after {
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset;
+}
+
+.prof-glasses:after,
+.prof-glasses:before {
+    top: 0;
+}
+
+.prof-glasses {
+    background:
+        linear-gradient(#1f2744, #1f2744) center 8px / 12px 3px no-repeat,
+        linear-gradient(#1f2744, #1f2744) left 5px center / 6px 3px no-repeat,
+        linear-gradient(#1f2744, #1f2744) right 5px center / 6px 3px no-repeat;
+}
+
+.professor-medium .prof-glasses {
+    top: 34px;
+    width: 52px;
+}
+
+.professor-medium .prof-glasses::before,
+.professor-medium .prof-glasses::after {
+    width: 20px;
+    height: 17px;
+}
+
+.professor-large .prof-glasses {
+    top: 44px;
+    width: 62px;
+}
+
+.prof-hair,
+.student-hair {
+    background: linear-gradient(180deg, #241f28 0%, #141217 100%);
+    box-shadow: inset 0 10px 18px rgba(255,255,255,0.08);
+}
+
+.prof-hair {
+    border-radius: 58px 58px 28px 28px / 42px 42px 18px 18px;
+}
+
+.prof-hair::before,
+.prof-hair::after,
+.student-hair::before,
+.student-hair::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+}
+
+.prof-hair::before {
+    left: 6px;
+    bottom: -6px;
+    width: 22px;
+    height: 18px;
+    border-radius: 0 0 0 18px;
+    transform: rotate(-10deg);
+}
+
+.prof-hair::after {
+    right: 6px;
+    bottom: -5px;
+    width: 20px;
+    height: 16px;
+    border-radius: 0 0 18px 0;
+    transform: rotate(10deg);
+}
+
+.student-hair {
+    border-radius: 28px 28px 16px 16px / 22px 22px 14px 14px;
+}
+
+.student-hair::before {
+    left: 2px;
+    bottom: -3px;
+    width: 18px;
+    height: 10px;
+    border-radius: 0 0 0 12px;
+    transform: rotate(-10deg);
+}
+
+.student-hair::after {
+    right: 4px;
+    bottom: -3px;
+    width: 16px;
+    height: 9px;
+    border-radius: 0 0 12px 0;
+    transform: rotate(10deg);
+}
+
+.student-pen {
+    right: -10px;
+    top: 73px;
+    width: 58px;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #153a6b 0 12px, #4fa3f7 12px 40px, #f6d365 40px 48px, #dbe3ee 48px 58px);
+    transform: rotate(22deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+
+.student-pen::before {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 0;
+    border-left: 8px solid #dbe3ee;
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+}
+
+.student-pen::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 3px;
+    width: 4px;
+    height: 3px;
+    border-radius: 50%;
+    background: #6f7d8a;
+}
+
+.student-avatar.writing .student-pen {
+    animation: studentWrite 0.48s infinite ease-in-out alternate;
+}
+
+.final-firework {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.final-firework span {
+    position: absolute;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.effect-caption {
+    margin-top: 112px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.8);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 900;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.result.grade-5 .final-banner {
+    background: linear-gradient(135deg, #b00020, #ff4d4d, #ffbf00);
+}
+
+.result.grade-4 .final-banner {
+    background: linear-gradient(135deg, #c62c4a, #ff7b54);
+}
+
+.result.grade-3 .final-banner {
+    background: linear-gradient(135deg, #26355d, #4fa3f7);
+}
+
+.result.grade-2 .final-banner {
+    background: linear-gradient(135deg, #72727d, #4e4e5c);
+}
+
+.result.grade-5 .final-scene::before {
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255,209,102,0.40), transparent 18%),
+        radial-gradient(circle at 75% 25%, rgba(255,0,72,0.22), transparent 20%),
+        radial-gradient(circle at 65% 80%, rgba(45,189,110,0.25), transparent 18%);
+}
+
+.result.grade-4 .final-scene::before {
+    background:
+        radial-gradient(circle at 30% 40%, rgba(255,209,102,0.28), transparent 20%),
+        radial-gradient(circle at 75% 25%, rgba(255,123,84,0.18), transparent 22%);
+}
+
+.result.grade-3 .final-scene::before {
+    background:
+        radial-gradient(circle at 30% 40%, rgba(79,163,247,0.22), transparent 20%),
+        radial-gradient(circle at 70% 30%, rgba(255,209,102,0.18), transparent 18%);
+}
+
+.result.grade-2 .final-scene::before {
+    background:
+        radial-gradient(circle at 30% 40%, rgba(130,130,150,0.20), transparent 20%),
+        radial-gradient(circle at 70% 30%, rgba(100,100,120,0.15), transparent 20%);
+}
+
+.result.grade-2 .grade-mark {
+    color: #4e4e5c;
+    border-color: #4e4e5c;
+}
+
+.result.grade-2 .medal {
+    background: linear-gradient(135deg, #d8d8de, #f1f1f5);
+}
+
+.result.grade-2 .final-firework span {
+    animation-name: sadFloat;
+}
+
+@keyframes sadFloat {
+    from { opacity: 0.35; transform: translateY(0) scale(0.9); }
+    to { opacity: 0.85; transform: translateY(10px) scale(1.03); }
+}
+
+.final-note-5,
+.final-note-4,
+.final-note-3,
+.final-note-2 {
+    display: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 8% 70%, rgba(255,255,255,0.32), transparent 18%),
+        radial-gradient(circle at 92% 72%, rgba(255,255,255,0.24), transparent 18%);
+    z-index: 0;
+}
+
+
+/* ===== v6: финальная правка очков, ручки и волос ===== */
+
+.prof-head {
+    overflow: visible;
+}
+
+.prof-glasses {
+    position: absolute;
+    left: 50% !important;
+    top: 39px !important;
+    width: 58px !important;
+    height: 22px !important;
+    transform: translateX(-50%) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background:
+        linear-gradient(#202033, #202033) center 9px / 12px 3px no-repeat,
+        linear-gradient(#202033, #202033) left 4px center / 7px 3px no-repeat,
+        linear-gradient(#202033, #202033) right 4px center / 7px 3px no-repeat !important;
+    z-index: 7;
+}
+
+.prof-glasses::before,
+.prof-glasses::after {
+    content: "";
+    position: absolute;
+    top: 1px !important;
+    width: 23px !important;
+    height: 18px !important;
+    border: 3px solid #202033 !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.14);
+}
+
+.prof-glasses::before {
+    left: 0 !important;
+}
+
+.prof-glasses::after {
+    right: 0 !important;
+}
+
+.professor-medium .prof-glasses {
+    top: 34px !important;
+    width: 52px !important;
+    height: 20px !important;
+}
+
+.professor-medium .prof-glasses::before,
+.professor-medium .prof-glasses::after {
+    width: 20px !important;
+    height: 16px !important;
+}
+
+.professor-large .prof-glasses {
+    top: 46px !important;
+    width: 64px !important;
+    height: 24px !important;
+}
+
+.professor-large .prof-glasses::before,
+.professor-large .prof-glasses::after {
+    width: 25px !important;
+    height: 20px !important;
+}
+
+.prof-eye {
+    z-index: 8;
+}
+
+.prof-hair {
+    background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,0.18), transparent 20%),
+        linear-gradient(180deg, #56515a 0%, #302a33 46%, #171419 100%) !important;
+    border-radius: 60px 60px 30px 30px / 42px 42px 20px 20px !important;
+}
+
+.student-hair {
+    background:
+        radial-gradient(circle at 18% 16%, rgba(255,255,255,0.14), transparent 18%),
+        linear-gradient(180deg, #242027 0%, #151318 100%) !important;
+    border-radius: 26px 26px 17px 17px / 20px 20px 13px 13px !important;
+}
+
+.student-hair::before {
+    left: 4px !important;
+    bottom: -5px !important;
+    width: 15px !important;
+    height: 12px !important;
+    border-radius: 0 0 0 14px !important;
+}
+
+.student-hair::after {
+    right: 5px !important;
+    bottom: -5px !important;
+    width: 14px !important;
+    height: 11px !important;
+    border-radius: 0 0 14px 0 !important;
+}
+
+.student-pen {
+    right: -20px !important;
+    top: 90px !important;
+    width: 66px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #14335e 0 12px, #2f8be6 12px 45px, #f6d365 45px 54px, #e9eef5 54px 66px) !important;
+    transform: rotate(-24deg) !important;
+    transform-origin: left center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+.student-avatar.small .student-pen {
+    right: -24px !important;
+    top: 82px !important;
+    width: 62px !important;
+    transform: rotate(-24deg) !important;
+}
+
+.student-pen::before {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 0;
+    border-left: 9px solid #e9eef5;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+}
+
+.student-pen::after {
+    content: "";
+    position: absolute;
+    right: -11px;
+    top: 3px;
+    width: 4px;
+    height: 3px;
+    border-radius: 50%;
+    background: #596574;
+}
+
+.student-avatar.writing .student-pen {
+    animation: studentWriteNotebook 0.5s infinite ease-in-out alternate !important;
+}
+
+@keyframes studentWriteNotebook {
+    from {
+        transform: rotate(-28deg) translate(0, 0);
+    }
+    to {
+        transform: rotate(-18deg) translate(8px, 5px);
+    }
+}
+
+.effect-caption {
+    display: none !important;
+}
+
+.final-firework {
+    min-height: 200px;
+}
+
+.result.grade-5 .final-firework span {
+    font-size: 46px;
+    filter: drop-shadow(0 10px 16px rgba(255, 71, 87, 0.35));
+}
+
+.result.grade-4 .final-firework span {
+    font-size: 42px;
+    filter: drop-shadow(0 10px 16px rgba(255, 123, 84, 0.28));
+}
+
+.result.grade-3 .final-firework span {
+    font-size: 40px;
+    filter: drop-shadow(0 10px 16px rgba(79, 163, 247, 0.25));
+}
+
+.result.grade-2 .final-firework span {
+    font-size: 42px;
+    filter: drop-shadow(0 10px 16px rgba(90, 90, 100, 0.22));
+}
+
+.final-banner b::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.7);
+    margin: 10px auto 0;
+}
+
+
+/* ===== v7: фото-персонажи для сайта ===== */
+.photo-character {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.character-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 28px;
+    filter: drop-shadow(0 12px 22px rgba(32, 32, 51, 0.18));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.intro-professor .character-photo {
+    border-radius: 36px;
+}
+
+.start-professor,
+.lesson-professor,
+.final-professor {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.start-professor .character-photo,
+.lesson-professor .character-photo,
+.final-professor .character-photo {
+    width: 94%;
+}
+
+.student-avatar {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.student-avatar .character-photo {
+    width: 100%;
+    border-radius: 24px;
+}
+
+.student-avatar.small {
+    width: 92px;
+    height: 112px;
+}
+
+.student-zone .student-avatar {
+    width: 102px;
+    height: 126px;
+}
+
+#lessonProfessor.writing .character-photo {
+    animation: teacherPhotoWrite 0.55s infinite ease-in-out alternate;
+}
+
+#studentAvatar.writing .character-photo {
+    animation: studentPhotoWrite 0.48s infinite ease-in-out alternate;
+}
+
+@keyframes teacherPhotoWrite {
+    from { transform: translateY(0) rotate(-1deg) scale(1); }
+    to { transform: translateY(-4px) rotate(1deg) scale(1.02); }
+}
+
+@keyframes studentPhotoWrite {
+    from { transform: translate(0, 0) rotate(-2deg) scale(1); }
+    to { transform: translate(4px, 3px) rotate(1deg) scale(1.02); }
+}
+
+.character-photo:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: drop-shadow(0 16px 28px rgba(32, 32, 51, 0.24));
+}
+
+
+/* ===== v8: усиленная интеграция фото-персонажей в сайт ===== */
+.intro-professor.photo-character {
+    animation: teacherIntroEnter 0.95s ease both;
+}
+
+.start-professor.photo-character .character-photo,
+.lesson-professor.photo-character .character-photo,
+.final-professor.photo-character .character-photo {
+    animation: teacherIdleFloat 2.8s ease-in-out infinite alternate;
+}
+
+.student-avatar .character-photo {
+    animation: studentIdleFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes teacherIntroEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-120px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes teacherIdleFloat {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+    to {
+        transform: translateY(-6px) rotate(1deg);
+    }
+}
+
+@keyframes studentIdleFloat {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+    to {
+        transform: translateY(-4px) rotate(1deg);
+    }
+}
+
+#lessonProfessor.writing .character-photo {
+    animation: teacherWriteScene 0.48s ease-in-out infinite alternate !important;
+}
+
+#studentAvatar.writing .character-photo {
+    animation: studentWriteScene 0.42s ease-in-out infinite alternate !important;
+}
+
+@keyframes teacherWriteScene {
+    from {
+        transform: translate(0, 0) rotate(-2deg) scale(1);
+    }
+    to {
+        transform: translate(2px, -4px) rotate(1deg) scale(1.02);
+    }
+}
+
+@keyframes studentWriteScene {
+    from {
+        transform: translate(0, 0) rotate(-3deg) scale(1);
+    }
+    to {
+        transform: translate(6px, 2px) rotate(1deg) scale(1.03);
+    }
+}
+
+.professor-area,
+.desk-student,
+.student-zone {
+    overflow: visible;
+}
+
+.intro-professor .character-photo,
+.start-professor .character-photo,
+.lesson-professor .character-photo,
+.final-professor .character-photo,
+.student-avatar .character-photo {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* ===== v10: анимированные фото преподавателя и студента ===== */
+
+.photo-character {
+    position: relative;
+}
+
+.teacher-pen,
+.student-write-pen,
+.teacher-write-spark,
+.student-write-mark,
+.clap-hand,
+.sad-cloud,
+.support-hand {
+    position: absolute;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.teacher-pen {
+    width: 58px;
+    height: 8px;
+    right: 2px;
+    bottom: 38px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #202033 0 12px, #ffd166 12px 43px, #ffffff 43px 58px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    transform: rotate(-24deg);
+    opacity: 0;
+}
+
+.teacher-pen::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 0;
+    border-left: 9px solid #ffffff;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+}
+
+.teacher-write-spark {
+    right: -5px;
+    bottom: 72px;
+    color: #ffd166;
+    font-size: 24px;
+    opacity: 0;
+    text-shadow: 0 0 12px rgba(255, 209, 102, 0.9);
+}
+
+#lessonProfessor.writing .teacher-pen {
+    opacity: 1;
+    animation: teacherPenWrite 0.45s infinite ease-in-out alternate;
+}
+
+#lessonProfessor.writing .teacher-write-spark {
+    opacity: 1;
+    animation: sparkleWrite 0.6s infinite ease-in-out alternate;
+}
+
+#lessonProfessor.writing .character-photo {
+    animation: teacherLeansToBoard 0.7s infinite ease-in-out alternate !important;
+}
+
+@keyframes teacherPenWrite {
+    from {
+        transform: rotate(-32deg) translate(0, 0);
+    }
+    to {
+        transform: rotate(-18deg) translate(12px, -6px);
+    }
+}
+
+@keyframes sparkleWrite {
+    from {
+        transform: scale(0.7) rotate(0deg);
+        opacity: 0.35;
+    }
+    to {
+        transform: scale(1.3) rotate(18deg);
+        opacity: 1;
+    }
+}
+
+@keyframes teacherLeansToBoard {
+    from {
+        transform: translateY(0) rotate(-1deg) scale(1);
+    }
+    to {
+        transform: translateY(-5px) rotate(1.2deg) scale(1.018);
+    }
+}
+
+.student-write-pen {
+    width: 60px;
+    height: 8px;
+    right: -16px;
+    bottom: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #14335e 0 12px, #2f8be6 12px 42px, #f6d365 42px 51px, #e9eef5 51px 60px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    transform: rotate(-22deg);
+    opacity: 0.92;
+}
+
+.student-write-pen.start-pen {
+    right: -12px;
+    bottom: 18px;
+}
+
+.student-write-pen::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 0;
+    border-left: 9px solid #e9eef5;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+}
+
+.student-write-mark {
+    right: 4px;
+    bottom: 55px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e8fff2;
+    color: #126b3c;
+    border: 2px solid #2dbd6e;
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(0);
+}
+
+#studentAvatar.writing .character-photo {
+    animation: studentAnswers 0.52s infinite ease-in-out alternate !important;
+}
+
+#studentAvatar.writing .student-write-pen {
+    opacity: 1;
+    animation: studentPenMove 0.4s infinite ease-in-out alternate;
+}
+
+#studentAvatar.writing .student-write-mark {
+    animation: markAppear 0.8s ease forwards;
+}
+
+@keyframes studentAnswers {
+    from {
+        transform: translateY(0) rotate(-1deg) scale(1);
+    }
+    to {
+        transform: translateY(-3px) rotate(1deg) scale(1.018);
+    }
+}
+
+@keyframes studentPenMove {
+    from {
+        transform: rotate(-28deg) translate(0, 0);
+    }
+    to {
+        transform: rotate(-15deg) translate(9px, 6px);
+    }
+}
+
+@keyframes markAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-20deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.2) rotate(8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.clap-hand,
+.sad-cloud,
+.support-hand {
+    opacity: 0;
+}
+
+.result.grade-5 .final-professor .character-photo,
+.result.grade-4 .final-professor .character-photo {
+    animation: teacherHappyClapBody 0.7s infinite ease-in-out alternate !important;
+}
+
+.result.grade-5 .clap-hand,
+.result.grade-4 .clap-hand {
+    opacity: 1;
+    font-size: 34px;
+    animation: teacherClapHands 0.48s infinite ease-in-out alternate;
+    filter: drop-shadow(0 8px 12px rgba(176,0,32,0.22));
+}
+
+.result.grade-5 .clap-hand.left,
+.result.grade-4 .clap-hand.left {
+    left: -12px;
+    top: 72px;
+}
+
+.result.grade-5 .clap-hand.right,
+.result.grade-4 .clap-hand.right {
+    right: -12px;
+    top: 72px;
+    animation-delay: 0.08s;
+}
+
+.result.grade-5 .final-firework span,
+.result.grade-4 .final-firework span {
+    animation: cinemaFirework 0.75s infinite ease-in-out alternate !important;
+}
+
+.result.grade-3 .final-professor .character-photo {
+    animation: teacherProudNod 1.1s infinite ease-in-out alternate !important;
+}
+
+.result.grade-3 .support-hand {
+    opacity: 1;
+    right: -8px;
+    top: 78px;
+    font-size: 32px;
+    animation: supportPulse 1s infinite ease-in-out alternate;
+}
+
+.result.grade-2 .final-professor .character-photo {
+    animation: teacherSadShake 1.4s infinite ease-in-out alternate !important;
+    filter: grayscale(0.2) drop-shadow(0 12px 22px rgba(32, 32, 51, 0.18));
+}
+
+.result.grade-2 .sad-cloud {
+    opacity: 1;
+    left: -8px;
+    top: 16px;
+    font-size: 38px;
+    animation: sadCloudMove 1.4s infinite ease-in-out alternate;
+}
+
+.result.grade-2 .support-hand {
+    opacity: 1;
+    right: -8px;
+    bottom: 50px;
+    font-size: 32px;
+    animation: supportPulse 1s infinite ease-in-out alternate;
+}
+
+@keyframes teacherHappyClapBody {
+    from {
+        transform: translateY(0) scale(1) rotate(-1deg);
+    }
+    to {
+        transform: translateY(-7px) scale(1.035) rotate(1deg);
+    }
+}
+
+@keyframes teacherClapHands {
+    from {
+        transform: translateX(0) rotate(-10deg) scale(0.92);
+    }
+    to {
+        transform: translateX(10px) rotate(10deg) scale(1.12);
+    }
+}
+
+@keyframes cinemaFirework {
+    from {
+        opacity: 0.45;
+        transform: scale(0.8) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.55) rotate(18deg);
+    }
+}
+
+@keyframes teacherProudNod {
+    from {
+        transform: translateY(0) rotate(-1deg);
+    }
+    to {
+        transform: translateY(5px) rotate(1deg);
+    }
+}
+
+@keyframes teacherSadShake {
+    from {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+    to {
+        transform: translateX(3px) rotate(1deg);
+    }
+}
+
+@keyframes supportPulse {
+    from {
+        transform: scale(0.9) rotate(-8deg);
+        opacity: 0.65;
+    }
+    to {
+        transform: scale(1.15) rotate(8deg);
+        opacity: 1;
+    }
+}
+
+@keyframes sadCloudMove {
+    from {
+        transform: translateY(0) scale(0.95);
+    }
+    to {
+        transform: translateY(12px) scale(1.1);
+    }
+}

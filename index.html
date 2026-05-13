@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Викторина к 80-летию НИУ РАНХиГС</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="auditorium">
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+<div class="back-window"></div>
+<div class="wall-board-shadow"></div>
+<div class="wall-clock">10:45</div>
+<div class="poster poster-1">80 лет</div>
+<div class="poster poster-2">НИУ</div>
+<div class="poster poster-3">🎓</div>
+<div class="floor"></div>
+<div class="front-desk"></div>
+<div class="desk-item notebook-bg"></div>
+<div class="desk-item book-bg"></div>
+<div class="desk-item pen-bg"></div>
+<div class="paper-star star-1">✦</div>
+<div class="paper-star star-2">✦</div>
+<div class="paper-star star-3">✦</div>
+<div class="paper-star star-4">✦</div>
+</div>
+<div class="intro-screen" id="introScreen">
+<div class="intro-card">
+<div class="intro-professor professor-large photo-character"><img alt="Преподаватель" class="character-photo teacher-photo" src="teacher_character.png"/></div>
+<div class="intro-text">
+<h1>Привет, путник!</h1>
+<p>
+                    Преподаватель уже вышел в аудиторию и готов начать юбилейную викторину.
+                    Он пишет вопросы мелом на доске, а ты отвечаешь в тетради за партой.
+                </p>
+<button class="btn" id="openSiteBtn">Да, погнали!</button>
+</div>
+</div>
+</div>
+<div class="page" id="page">
+<header class="top">
+<div class="logo">НИУ</div>
+<div>
+<h1>Юбилейная викторина РАНХиГС</h1>
+<p>Интерактивная викторина в аудитории НИУ</p>
+</div>
+<div class="year-badge">1946-2026</div>
+</header>
+<main>
+<section class="start-panel card" id="startPanel">
+<div class="start-classroom">
+<div class="main-board">
+<div class="board-small-title">На доске появляется надпись</div>
+<div class="board-line" id="startBoardText"></div>
+<div class="chalk-dust"></div>
+</div>
+<div class="start-professor professor-medium photo-character"><img alt="Преподаватель" class="character-photo teacher-photo" src="teacher_character.png"/></div>
+</div>
+<div class="start-bottom">
+<div class="student-zone">
+<div class="student-avatar photo-character"><img alt="Студент" class="character-photo student-photo" src="student_character.png"/><span class="student-write-pen start-pen"></span></div>
+<div class="fact-box">
+<b>Интересный факт</b>
+<span>Эту викторину создал студент 2 курса для курсовой работы по разработке web-приложения.</span>
+</div>
+</div>
+<div class="start-form">
+<h2>История начинается за партой</h2>
+<p>
+                            В аудитории тихо. Преподаватель берет мел, на доске появляются первые слова,
+                            а в тетради скоро откроются ответы.
+                        </p>
+<div class="name-line">
+<input id="playerName" placeholder="Введите имя участника" type="text"/>
+<button class="btn" id="startQuizBtn">Начать свой путь</button>
+</div>
+</div>
+</div>
+</section>
+<section class="game card" id="gamePanel">
+<div class="game-top">
+<div class="pill" id="namePill">Студент: участник</div>
+<div class="pill" id="scorePill">Баллы: 0</div>
+<div class="pill" id="bestPill">Лучший результат: 0</div>
+<button class="btn btn-light" id="restartBtn">Сначала</button>
+</div>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+<div class="lesson-scene">
+<div class="professor-area">
+<div class="lesson-professor professor-medium photo-character" id="lessonProfessor"><img alt="Преподаватель" class="character-photo teacher-photo" src="teacher_character.png"/><span class="teacher-pen"></span><span class="teacher-write-spark">✦</span></div>
+<div class="prof-label">Преподаватель у доски</div>
+</div>
+<div class="lesson-board">
+<div class="question-count" id="questionNumber">Вопрос 1 из 15</div>
+<div class="topic-title" id="topicTitle"></div>
+<div class="story-board" id="storyBoard"></div>
+<div class="question-label">Вопрос на доске</div>
+<div class="question-board-text" id="questionBoardText"></div>
+<div class="chalk-dust"></div>
+</div>
+</div>
+<div class="student-desk">
+<div class="desk-student">
+<div class="student-avatar small photo-character" id="studentAvatar"><img alt="Студент" class="character-photo student-photo" src="student_character.png"/><span class="student-write-pen"></span><span class="student-write-mark">✓</span></div>
+<div class="student-label">Студент пишет в тетради</div>
+</div>
+<div class="notebook">
+<div class="notebook-title">Тетрадь с ответами</div>
+<div class="answers hidden" id="answersBox"></div>
+</div>
+</div>
+<div class="feedback" id="feedbackBox"></div>
+<div class="game-actions">
+<button class="btn" id="nextBtn">Следующая сцена</button>
+</div>
+</section>
+<section class="result card" id="resultPanel">
+<div class="final-banner">
+<span>Финал викторины</span>
+<b>Преподаватель проверил тетрадь</b>
+</div>
+<div class="final-scene">
+<div class="final-professor professor-medium photo-character"><img alt="Преподаватель" class="character-photo teacher-photo" src="teacher_character.png"/><span class="clap-hand left">👏</span><span class="clap-hand right">👏</span><span class="sad-cloud">☁️</span><span class="support-hand">🤝</span></div>
+<div class="final-notebook">
+<div class="grade-title">Оценка в тетради</div>
+<div class="grade-mark" id="gradeMark">5</div>
+<div class="grade-text" id="gradeText">Молодец!</div>
+</div>
+<div class="final-firework" id="finalFirework">
+<span>✦</span>
+<span>✦</span>
+<span>✦</span>
+</div>
+</div>
+<div class="medal" id="medal">🏆</div>
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<div class="final-fact" id="finalFact"></div>
+<button class="btn" id="playAgainBtn">Пройти еще раз</button>
+<div class="review" id="reviewBox"></div>
+</section>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
